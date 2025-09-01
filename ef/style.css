@@ -1,0 +1,178 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #3c3d3f;
+    margin: 0;
+    padding: 0;
+    color: #222;
+}
+
+header {
+    background: #7c9dc0;
+    color: #fff;
+    padding: 30px 0 20px 0;
+    text-align: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(44,62,80,0.08);
+}
+
+h1 {
+    margin: 0;
+    font-size: 2.5em;
+    letter-spacing: 2px;
+}
+
+section {
+    max-width: 1000px;
+    margin: 30px auto 20px auto;
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(44,62,80,0.07);
+    font-size: 1.15em;
+}
+
+nav {
+    background: #f7f9fc;
+    padding: 12px 0;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 1px 6px rgba(44,62,80,0.06);
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: space-around;
+}
+
+nav li {
+    margin: 0 10px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #7c9dc0;
+    font-weight: 600;
+    font-size: 1.1em;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+
+nav a:hover {
+    background: #2d3e50;
+    color: #fff;
+}
+
+#lista-consejos {
+    margin-bottom: 20px;
+    padding-left: 20px;
+}
+
+#lista-consejos li {
+    background: #eaf0fa;
+    margin-bottom: 10px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(44,62,80,0.05);
+    font-size: 1em;
+}
+
+#btn-mas-consejos {
+    background: #809fc0;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#btn-mas-consejos:hover:enabled {
+    background: #2d3e50;
+}
+
+#btn-mas-consejos:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+form#form-reflexion {
+    margin-bottom: 20px;
+    background: #f7f9fc;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 1px 6px rgba(44,62,80,0.06);
+}
+
+form#form-reflexion label {
+    font-weight: 600;
+    color: #2d3e50;
+}
+
+form#form-reflexion input,
+form#form-reflexion textarea {
+    width: 96%;
+    padding: 8px;
+    margin-top: 4px;
+    margin-bottom: 12px;
+    border: 1px solid #cfd8e3;
+    border-radius: 6px;
+    font-size: 1em;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+form#form-reflexion button[type="submit"] {
+    background: #7c9dc0;
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+form#form-reflexion button[type="submit"]:hover {
+    background: #2d3e50;
+}
+
+#confirmacion {
+    color: green;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+#lista-reflexiones {
+    margin-top: 10px;
+    padding-left: 0;
+}
+
+#lista-reflexiones li {
+    background: #eaf0fa;
+    margin-bottom: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(44,62,80,0.04);
+    font-size: 1em;
+    list-style: none;
+}
+
+#borrar-todo {
+    background: #c0392b;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 1em;
+    transition: background 0.2s;
+}
+
+#borrar-todo:hover {
+    background: #a93226;
+}

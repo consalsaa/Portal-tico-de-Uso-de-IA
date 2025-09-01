@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Casos de Estudio Éticos de IA</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .caso {
+            background: #eaf0fa;
+            margin-bottom: 14px;
+            padding: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 1px 4px rgba(44,62,80,0.05);
+            transition: background 0.2s;
+        }
+        .caso:hover {
+            background: #d0e0f7;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background: rgba(44,62,80,0.45);
+        }
+        .modal-content {
+            background: #fff;
+            margin: 8% auto;
+            padding: 30px 24px;
+            border-radius: 12px;
+            max-width: 500px;
+            box-shadow: 0 2px 12px rgba(44,62,80,0.15);
+            position: relative;
+        }
+        .close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            font-size: 1.5em;
+            color: #7c9dc0;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Casos de Estudio: Ética en el Uso de IA</h1>
+    </header>
+    <section>
+        <nav>
+            <ul>
+                <li><a href="inicio.html">Inicio</a></li>
+                <li><a href="consejos.html">Consejos Éticos</a></li>
+                <li><a href="casos.html">Casos de Estudio</a></li>
+                <li><a href="reflexiones.html">Reflexiones de Estudiantes</a></li>
+                <li><a href="recursos.html">Recursos y Enlaces</a></li>
+            </ul>
+        </nav>
+        <h2>Ejemplos de situaciones éticas y no éticas con IA</h2>
+        <div id="casos-lista">
+            <div class="caso" data-caso="0">
+                IA en medicina: Diagnóstico asistido por IA
+            </div>
+            <div class="caso" data-caso="1">
+                IA en recursos humanos: Filtros automáticos de CV
+            </div>
+            <div class="caso" data-caso="2">
+                IA en redes sociales: Recomendaciones personalizadas
+            </div>
+            <div class="caso" data-caso="3">
+                IA en vigilancia: Reconocimiento facial en espacios públicos
+            </div>
+            <div class="caso" data-caso="4">
+                IA en educación: Corrección automática de exámenes
+            </div>
+        </div>
+    </section>
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="cerrar-modal">&times;</span>
+            <h3 id="modal-titulo"></h3>
+            <p id="modal-descripcion"></p>
+        </div>
+    </div>
+    <script>
+        const casos = [
+            {
+                titulo: "IA en medicina: Diagnóstico asistido por IA",
+                descripcion: "Ético: La IA ayuda a los médicos a detectar enfermedades con mayor precisión y rapidez, mejorando la atención al paciente.<br>No ético: Si los datos usados para entrenar la IA son sesgados o no se protege la privacidad del paciente, puede haber diagnósticos erróneos o violaciones de privacidad."
+            },
+            {
+                titulo: "IA en recursos humanos: Filtros automáticos de CV",
+                descripcion: "Ético: La IA agiliza el proceso de selección y reduce la carga administrativa.<br>No ético: Si el algoritmo discrimina por género, edad o raza, se perpetúan injusticias y exclusión."
+            },
+            {
+                titulo: "IA en redes sociales: Recomendaciones personalizadas",
+                descripcion: "Ético: La IA ofrece contenido relevante y mejora la experiencia del usuario.<br>No ético: Puede crear burbujas de información, manipular opiniones o invadir la privacidad."
+            },
+            {
+                titulo: "IA en vigilancia: Reconocimiento facial en espacios públicos",
+                descripcion: "Ético: Puede ayudar en la seguridad y búsqueda de personas desaparecidas.<br>No ético: Riesgo de vigilancia masiva, pérdida de anonimato y posibles abusos por parte de autoridades."
+            },
+            {
+                titulo: "IA en educación: Corrección automática de exámenes",
+                descripcion: "Ético: Permite una evaluación rápida y objetiva.<br>No ético: Si la IA no reconoce contextos o particularidades, puede ser injusta y afectar negativamente a los estudiantes."
+            }
+        ];
+
+        document.querySelectorAll('.caso').forEach(function(elem) {
+            elem.addEventListener('click', function() {
+                const idx = this.getAttribute('data-caso');
+                document.getElementById('modal-titulo').innerText = casos[idx].titulo;
+                document.getElementById('modal-descripcion').innerHTML = casos[idx].descripcion;
+                document.getElementById('modal').style.display = 'block';
+            });
+        });
+
+        document.getElementById('cerrar-modal').onclick = function() {
+            document.getElementById('modal').style.display = 'none';
+        };
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('modal')) {
+                document.getElementById('modal').style.display = 'none';
+            }
+        };

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reflexiones de Estudiantes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Reflexiones de Estudiantes</h1>
+    </header>
+    <section>
+        <nav>
+            <ul>
+                <li><a href="inicio.html">Inicio</a></li>
+                <li><a href="consejos.html">Consejos Éticos</a></li>
+                <li><a href="casos.html">Casos de Estudio</a></li>
+                <li><a href="reflexiones.html">Reflexiones de Estudiantes</a></li>
+                <li><a href="recursos.html">Recursos y Enlaces</a></li>
+            </ul>
+        </nav>
+        <h2>Comparte tu reflexión sobre el uso ético de la IA</h2>
+        <form id="form-reflexion">
+            <label for="nombre">Nombre:</label><br>
+            <input type="text" id="nombre" name="nombre" required><br><br>
+            <label for="correo">Correo:</label><br>
+            <input type="email" id="correo" name="correo" required><br><br>
+            <label for="mensaje">Mensaje/Reflexión:</label><br>
+            <textarea id="mensaje" name="mensaje" rows="4" required></textarea><br><br>
+            <button type="submit">Enviar reflexión</button>
+        </form>
+        <div id="confirmacion" style="display:none; color:green; margin-top:10px;">
+            ¡Reflexión enviada correctamente!
+        </div>
+        <h3>Reflexiones recibidas:</h3>
+        <ul id="lista-reflexiones"></ul>
+        <button id="borrar-todo" style="background:#c0392b; color:#fff; border:none; padding:10px 20px; border-radius:8px; cursor:pointer; margin-top:10px;">Borrar mensajes</button>
+    </section>
+    <script>
+        function cargarReflexiones() {
+            const lista = document.getElementById('lista-reflexiones');
+            lista.innerHTML = '';
+            const reflexiones = JSON.parse(localStorage.getItem('reflexiones') || '[]');
+            reflexiones.forEach(ref => {
+                const li = document.createElement('li');
+                li.style.background = "#f7f9fc";
+                li.style.marginBottom = "8px";
+                li.style.padding = "10px";
+                li.style.borderRadius = "8px";
+                li.innerHTML = `<strong>${ref.nombre}</strong> (${ref.correo}):<br>${ref.mensaje}`;
+                lista.appendChild(li);
+            });
+        }
+
+        document.getElementById('form-reflexion').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+            const mensaje = document.getElementById('mensaje').value.trim();
+            if (!nombre || !correo || !mensaje) {
+                alert('Por favor, completa todos los campos.');
+                return;
+            }
+            const reflexiones = JSON.parse(localStorage.getItem('reflexiones') || '[]');
+            reflexiones.push({ nombre, correo, mensaje });
+            localStorage.setItem('reflexiones', JSON.stringify(reflexiones));
+            document.getElementById('form-reflexion').reset();
+            document.getElementById('confirmacion').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('confirmacion').style.display = 'none';
+            }, 2000);
+            cargarReflexiones();
+        });
+
+        document.getElementById('borrar-todo').addEventListener('click', function() {
+            if (confirm('¿Seguro que deseas borrar todas las reflexiones?')) {
+                localStorage.removeItem('reflexiones');
+                cargarReflexiones();
+            }
+        });
+
+        window.onload = cargarReflexiones;

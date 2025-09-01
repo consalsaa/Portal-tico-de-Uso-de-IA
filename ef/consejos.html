@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Portal Ético de Uso de IA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Consejos Éticos para el Uso de IA</h1>
+    </header>
+    <section>
+        
+        <ul id="lista-consejos">
+            <li>Utiliza la IA para el beneficio social y no para causar daño.</li>
+            <li>Informa y educa sobre los límites y riesgos de la IA.</li>
+            <li>Supervisa el uso de IA y corrige errores rápidamente</li>
+        </ul>
+        <button id="btn-mas-consejos">Mostrar más consejos</button>
+    </section>
+    <nav>
+        <ul>
+            <li><a href="inicio.html">Portal Ético de Uso de IA</a></li>
+            <li><a href="consejos.html">Consejos Éticos</a></li>
+            <li><a href="casos.html">Casos de Estudio</a></li>
+            <li><a href="reflexiones.html">Reflexiones de Estudiantes</a></li>
+            <li><a href="recursos.html">Recursos y Enlaces</a></li>
+        </ul>
+        </nav>
+    <script>
+        const consejosExtra = [
+            "Consulta expertos en ética antes de implementar soluciones de IA.",
+            "Promueve la inclusión y accesibilidad en sistemas de IA.",
+            "Protege la autonomía humana frente a decisiones automáticas.",
+            "Actualiza constantemente los sistemas para evitar vulnerabilidades."
+        ];
+        let indice = 0;
+        document.getElementById('btn-mas-consejos').addEventListener('click', function() {
+            if (indice < consejosExtra.length) {
+                const li = document.createElement('li');
+                li.textContent = consejosExtra[indice];
+                document.getElementById('lista-consejos').appendChild(li);
+                indice++;
+            } else {
+                this.disabled = true;
+                this.textContent = "No hay más consejos";
+            }
+        });
+        
+    </script>
+</body>
+</html>
